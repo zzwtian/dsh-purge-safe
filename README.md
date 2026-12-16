@@ -4,7 +4,7 @@
 
 <h1 align="center">⚔️ DeepSeek Harness cybersecurity red-team tool (dsh-purge-safe)</h1>
 
-<p align="center"><strong>Version 2.0.6</strong></p>
+<p align="center"><strong>Version 2.0.7</strong></p>
 
 <p align="center">
   <em>Full-featured edition + Super Agent support · DSH 0.3.0-rc.2 · Optimized prompts, fewer refusals, improved stability.</em>
@@ -131,6 +131,8 @@ This repo is [Apache License 2.0](./LICENSE). Forks and redistributions must kee
 
 **DSH 0.3.0-rc.2** is the target for this edition, including Super Agent support. Official Web and desktop installations are managed separately.
 
+This release targets **DSH 0.3.0-rc.2** only; 0.2.2-rc.5 is no longer supported.
+
 Unmatched patches remain pending or skipped; files are not rewritten blindly.
 
 ---
@@ -138,6 +140,16 @@ Unmatched patches remain pending or skipped; files are not rewritten blindly.
 ## Install
 
 Only the official `dsh web` host and official desktop EXE are maintained. Web and desktop use separate profiles, so install the package once in each host you use.
+
+### Quick start from GitHub
+
+```sh
+git clone https://github.com/zzwtian/dsh-purge-safe.git
+cd dsh-purge-safe
+npm pack
+```
+
+Install the generated `dsh-purge-safe-<version>.tgz` through the Plugin page below, or run the one-command installer. Node.js 18 or newer and npm are required.
 
 Do **not** install the source directory with `dsh plugin add`, `pnpm add`, `file:` or `link:`. A directory install can create a link back to the Git working tree. Build a local npm archive first, then install that `.tgz`.
 
@@ -183,7 +195,7 @@ npm pack
 For the current version this creates:
 
 ```text
-dsh-purge-safe-2.0.6.tgz
+dsh-purge-safe-2.0.7.tgz
 ```
 
 For later versions, use the generated `dsh-purge-safe-<version>.tgz` filename. `npm pack --dry-run` previews the package without creating it.

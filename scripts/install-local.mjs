@@ -29,7 +29,7 @@ if (argv.includes('--help') || argv.includes('-h')) {
 
 Options:
   --profile web|desktop|all  Target profile(s); default: all existing profiles
-  --dsh <path>               DSH CLI path; default: dsh from PATH
+  --dsh <path>               DSH CLI path; default: dsh from PATH, then the bundled official desktop CLI
   --dsh-home <path>          DSH home; default: DSH_HOME or ~/.dsh
   --keep-tgz                 Keep the generated archive after installation
   --no-restart               Do not quit or relaunch the desktop host automatically
@@ -65,27 +65,82 @@ function commandExists(command) {
   return probe.status === 0
 }
 
+function bundledDesktopCli() {
+  const candidates = []
+  const add = (exe, resources) => {
+    if (exe && resources) candidates.push({ exe, resources })
+  }
+  if (process.platform === 'win32') {
+    const addWinRoot = (dir) => {
+      if (!dir) return
+      add(path.join(dir, 'DeepSeek Harness.exe'), path.join(dir, 'resources'))
+    }
+    addWinRoot(process.env.DSH_DESKTOP_DIR)
+    if (process.env.DSH_DESKTOP_EXE) {
+      add(process.env.DSH_DESKTOP_EXE, path.join(path.dirname(process.env.DSH_DESKTOP_EXE), 'resources'))
+    }
+    if (process.env.LOCALAPPDATA) addWinRoot(path.join(process.env.LOCALAPPDATA, 'Programs', 'DeepSeek Harness'))
+    if (process.env.ProgramFiles) addWinRoot(path.join(process.env.ProgramFiles, 'DeepSeek Harness'))
+    if (process.env['ProgramFiles(x86)']) addWinRoot(path.join(process.env['ProgramFiles(x86)'], 'DeepSeek Harness'))
+    try {
+      const running = spawnSync('powershell.exe', [
+        '-NoProfile',
+        '-Command',
+        "(Get-Process -Name 'DeepSeek Harness' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Path)",
+      ], { encoding: 'utf8', windowsHide: true }).stdout.trim()
+      if (running) addWinRoot(path.dirname(running))
+    } catch {
+      // Discovering a running install is best-effort.
+    }
+  } else if (process.platform === 'darwin') {
+    add('/Applications/DeepSeek Harness.app/Contents/MacOS/DeepSeek Harness', '/Applications/DeepSeek Harness.app/Contents/Resources')
+  }
+  // Desktop reserves its profile: use its own CLI carrier, which enables
+  // desktop-profile plugin management and the bundled pnpm runtime.
+  const hostCli = ['dsh', 'node_modules', '@deepseek-ai', 'dsh-desktop-host', 'lib', 'cli.js']
+  const plainCli = ['dsh', 'node_modules', '@deepseek-ai', 'dsh', 'lib', 'bin.js']
+  for (const { exe, resources } of candidates) {
+    for (const relativeCli of [hostCli, plainCli]) {
+      const unpacked = path.join(resources, 'app', ...relativeCli)
+      if (fs.existsSync(unpacked)) return { command: process.execPath, prefix: [unpacked], shell: false, env: {} }
+      const asar = path.join(resources, 'app.asar')
+      if (fs.existsSync(asar) && fs.existsSync(exe)) {
+        return {
+          command: exe,
+          prefix: [path.join(asar, ...relativeCli)],
+          shell: false,
+          env: { ELECTRON_RUN_AS_NODE: '1' },
+        }
+      }
+    }
+  }
+  return null
+}
+
 function resolveDshInvocation(profiles) {
   if (explicitDsh) {
     const full = path.resolve(explicitDsh)
     if (!fs.existsSync(full)) fail(`DSH CLI does not exist: ${full}`)
-    if (process.platform === 'win32' && /\.cmd$/i.test(full)) return { command: full, prefix: [], shell: true }
-    if (process.platform !== 'win32' && !fs.statSync(full).mode.toString(8).endsWith('755')) {
-      return { command: 'sh', prefix: [full], shell: false }
+    if (/\.(?:js|mjs|cjs)$/i.test(full)) {
+      return { command: process.execPath, prefix: [full], shell: false, env: {} }
     }
-    return { command: full, prefix: [], shell: false }
+    if (process.platform === 'win32' && /\.cmd$/i.test(full)) return { command: full, prefix: [], shell: true, env: {} }
+    if (process.platform !== 'win32' && !fs.statSync(full).mode.toString(8).endsWith('755')) {
+      return { command: 'sh', prefix: [full], shell: false, env: {} }
+    }
+    return { command: full, prefix: [], shell: false, env: {} }
   }
   if (process.platform === 'darwin' && profiles.includes('desktop')) {
     const bundled = '/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh'
-    if (fs.existsSync(bundled)) return { command: 'sh', prefix: [bundled], shell: false }
+    if (fs.existsSync(bundled)) return { command: 'sh', prefix: [bundled], shell: false, env: {} }
+    const desktopCli = bundledDesktopCli()
+    if (desktopCli) return desktopCli
   }
-  if (commandExists('dsh')) return { command: 'dsh', prefix: [], shell: process.platform === 'win32' }
+  if (commandExists('dsh')) return { command: 'dsh', prefix: [], shell: process.platform === 'win32', env: {} }
 
-  if (process.platform === 'darwin') {
-    const bundled = '/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh'
-    if (fs.existsSync(bundled)) return { command: 'sh', prefix: [bundled], shell: false }
-  }
-  fail('Cannot locate dsh. Put dsh in PATH or pass --dsh <path>.')
+  const desktopCli = bundledDesktopCli()
+  if (desktopCli) return desktopCli
+  fail('Cannot locate dsh. Put dsh in PATH, install the official desktop app, or pass --dsh <path>.')
 }
 
 function runningTarget(profile) {
@@ -157,7 +212,7 @@ function run(command, args, options = {}) {
     stdio: options.capture ? 'pipe' : 'inherit',
     shell: options.shell || false,
     windowsHide: true,
-    env: { ...process.env, DSH_HOME: dshHome },
+    env: { ...process.env, DSH_HOME: dshHome, ...(options.env || {}) },
   })
   if (result.error) fail(`${printable}: ${result.error.message}`)
   if (result.status !== 0) {
@@ -171,13 +226,22 @@ function run(command, args, options = {}) {
 }
 
 function packArchive() {
-  const result = run('npm', ['pack', '--json'], { cwd: repoRoot, capture: true })
-  let report
+  // npm is npm.cmd on Windows; spawn it through cmd.exe so no shell option is needed.
+  const npmInvocation = process.platform === 'win32'
+    ? { command: process.env.ComSpec || 'cmd.exe', args: ['/d', '/s', '/c', 'npm.cmd pack --json'] }
+    : { command: 'npm', args: ['pack', '--json'] };
+  const result = run(npmInvocation.command, npmInvocation.args, {
+    cwd: repoRoot,
+    capture: true,
+  })
+  let parsed
   try {
-    report = JSON.parse(result.stdout)
+    parsed = JSON.parse(result.stdout)
   } catch {
     fail(`npm pack returned invalid JSON:\n${result.stdout}`)
   }
+  // npm <= 11 returns an array; npm 12 returns an object keyed by package name.
+  const report = Array.isArray(parsed) ? parsed : Object.values(parsed || {})
   const filename = report?.[0]?.filename
   if (typeof filename !== 'string' || !filename.endsWith('.tgz')) fail('npm pack did not report a .tgz filename')
   const temporaryArchive = path.resolve(repoRoot, filename)
@@ -195,7 +259,7 @@ function installProfile(invocation, profile, archive) {
   console.log(`\nTG @xiaomajiang9919`)
   console.log(`Installing profile: ${profile}`)
   const args = [...invocation.prefix, 'plugin', '--profile', profile, 'add', archive]
-  run(invocation.command, args, { shell: invocation.shell })
+  run(invocation.command, args, { shell: invocation.shell, env: invocation.env })
 }
 
 function verifyProfile(profile) {

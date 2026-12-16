@@ -1,3 +1,19 @@
+# 2.0.7
+
+## 中文
+
+- 仅适配 **DeepSeek Harness 0.3.0-rc.2**，移除 0.2.2-rc.5 的兼容声明与目标。
+- 插件欢迎文案和文档同步指向 0.3.0-rc.2。
+- 版本元数据：`engines.dsh` 收敛为 `^0.3.0-rc.2`，`dshTargets` 仅保留 `0.3.0-rc.2`。
+- 一键安装脚本改为通过官方桌面自带 CLI 载体安装 desktop profile，修复 Windows 下 `npm.cmd` 调用与 npm 12 `npm pack --json` 返回结构兼容问题。
+
+## English
+
+- Targets **DeepSeek Harness 0.3.0-rc.2** only; removed the 0.2.2-rc.5 compatibility declaration and target.
+- Updated plugin welcome text and docs to reference 0.3.0-rc.2.
+- Version metadata: `engines.dsh` narrowed to `^0.3.0-rc.2`; `dshTargets` keeps only `0.3.0-rc.2`.
+- The one-command installer now uses the official desktop's bundled CLI carrier for the desktop profile, and fixes Windows `npm.cmd` spawning plus npm 12 `npm pack --json` output parsing.
+
 # 2.0.6
 
 ## 中文

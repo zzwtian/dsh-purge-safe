@@ -8,12 +8,18 @@ import('./lib/core.js').then(m => {
     if (!patch.id || patch.id < 0) errors.push(`[${idx}] missing/invalid id`);
     if (!patch.name) errors.push(`[${idx}] missing name`);
     if (!patch.file && !patch.files) errors.push(`[${idx}] missing file/files`);
-    if (!patch.replacements || !Array.isArray(patch.replacements)) errors.push(`[${idx}] missing/invalid replacements`);
-    
+    const hasReplacements = Array.isArray(patch.replacements);
+    const hasPatterns = Array.isArray(patch.patterns) && patch.patterns.length > 0 && typeof patch.replace === 'string';
+    if (!hasReplacements && !hasPatterns) errors.push(`[${idx}] missing/invalid replacements or patterns/replace`);
+
     // 检查每个 replacement
     patch.replacements?.forEach((r, ridx) => {
       if (!r.pattern) errors.push(`[id:${patch.id}] replacement[${ridx}] missing pattern`);
       if (r.replace === undefined) errors.push(`[id:${patch.id}] replacement[${ridx}] missing replace`);
+    });
+    // 老格式：patterns + 单一 replace
+    patch.patterns?.forEach((pattern, pidx) => {
+      if (!pattern) errors.push(`[id:${patch.id}] pattern[${pidx}] missing`);
     });
   });
   

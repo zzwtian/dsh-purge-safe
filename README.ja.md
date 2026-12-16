@@ -4,7 +4,7 @@
 
 <h1 align="center">⚔️ DeepSeek Harness サイバーセキュリティ レッドチームツール (dsh-purge-safe)</h1>
 
-<p align="center"><strong>バージョン 2.0.6</strong></p>
+<p align="center"><strong>バージョン 2.0.7</strong></p>
 
 <p align="center">
   <em>フル機能版 + Super Agent 対応 · DSH 0.3.0-rc.2 · プロンプト最適化、拒否率低減、安定性向上。</em>
@@ -131,6 +131,8 @@ Harness は単にプロンプトを転送するだけではありません。プ
 
 この版は **DSH 0.3.0-rc.2** と **Super Agent** を対象とします。公式 Web とデスクトップは別々にインストールし、適用します。
 
+本バージョンは **DSH 0.3.0-rc.2** のみに対応し、0.2.2-rc.5 には対応しません。
+
 一致しないパッチは pending または skipped として保持され、ファイルを盲目的に書き換えません。
 
 ---
@@ -138,6 +140,16 @@ Harness は単にプロンプトを転送するだけではありません。プ
 ## インストール
 
 公式 `dsh web` と公式デスクトップ EXE のみを対象とします。Web とデスクトップは別々の profile を使うため、両方を使う場合は各ホストで 1 回ずつインストールします。
+
+### GitHub からクイックスタート
+
+```sh
+git clone https://github.com/zzwtian/dsh-purge-safe.git
+cd dsh-purge-safe
+npm pack
+```
+
+生成された `dsh-purge-safe-<version>.tgz` を下記の「プラグインページからインストール」でインストールするか、ワンコマンドインストーラーを実行します。Node.js 18 以上と npm が必要です。
 
 `dsh plugin add`、`pnpm add`、`file:`、`link:` でソースディレクトリを直接インストールしないでください。ディレクトリのインストールは Git ワークツリーへのリンクを作る場合があります。ローカル `.tgz` を生成してインストールします。
 
@@ -183,7 +195,7 @@ npm pack
 現在のバージョンでは次のファイルが生成されます。
 
 ```text
-dsh-purge-safe-2.0.6.tgz
+dsh-purge-safe-2.0.7.tgz
 ```
 
 以後のバージョンでは、実際に生成された `dsh-purge-safe-<バージョン>.tgz` を使います。ファイルを作らず内容だけ確認する場合は `npm pack --dry-run` を実行します。

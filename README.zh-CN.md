@@ -4,7 +4,7 @@
 
 <h1 align="center">⚔️ DeepSeek Harness 网络安全红队工具（dsh-purge-safe）</h1>
 
-<p align="center"><strong>Version 2.0.6</strong></p>
+<p align="center"><strong>Version 2.0.7</strong></p>
 
 <p align="center">
   <em>满血版本 + Super Agent 适配 · DSH 0.3.0-rc.2 · 优化提示词，降低拒绝率，提升稳定性。</em>
@@ -133,6 +133,8 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 
 本次适配 **DSH 0.3.0-rc.2**，包含 **Super Agent** 适配。支持官方 Web 与官方桌面端，两边分开安装、分开应用。
 
+本版本仅适配 **DSH 0.3.0-rc.2**，不再兼容 0.2.2-rc.5。
+
 宿主原文对不上时，补丁会显示待应用或跳过，不会盲目改写文件。
 
 ---
@@ -140,6 +142,16 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 ## 安装
 
 只维护官方 `dsh web` 和官方桌面 EXE。Web 与桌面使用不同的 profile；两边都使用时，需要分别在两个宿主中安装一次。
+
+### 从 GitHub 快速开始
+
+```sh
+git clone https://github.com/zzwtian/dsh-purge-safe.git
+cd dsh-purge-safe
+npm pack
+```
+
+然后按下面的「通过插件页面安装」安装生成的 `dsh-purge-safe-<版本>.tgz`，或直接运行一键安装脚本。需要 Node.js 18 及以上与 npm。
 
 不要通过 `dsh plugin add`、`pnpm add`、`file:` 或 `link:` 直接安装源码目录。目录安装可能创建指向 Git 工作区的链接。正确流程是先生成本地 `.tgz`，再安装该压缩包。
 
@@ -185,7 +197,7 @@ npm pack
 当前版本会生成：
 
 ```text
-dsh-purge-safe-2.0.6.tgz
+dsh-purge-safe-2.0.7.tgz
 ```
 
 以后版本使用命令实际生成的 `dsh-purge-safe-<版本>.tgz`。只想预览打包内容、不生成文件时，可以执行 `npm pack --dry-run`。
