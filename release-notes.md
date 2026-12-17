@@ -1,3 +1,21 @@
+# 2.1.0
+
+## 中文
+
+- 目标版本改为 **DeepSeek Harness 0.3.0-rc.3**，补丁按 0.3.0 的新模块结构匹配。
+- 针对 0.3.0 重构的沙箱升级、审批、重复工具提醒、系统提示注入、子代理提示、遥测与会话日志等模块补充匹配规则。
+- 修正 0.3.0 下 `systemPromptUpdate` 与系统消息提升（hoist）路径，避免重复注入和首节点被整段替换。
+- 保留 2.0.6/2.0.7 的安装脚本修复：desktop profile 走官方 CLI 载体，兼容 npm 12 与 Windows `npm.cmd`。
+- 补丁审计：0.3.0-rc.3 副本上 60 个补丁全部 applied，二次应用全部 already；69/72 在 0.3.0 中不再有对应包，标记为不适用。
+
+## English
+
+- Retargeted to **DeepSeek Harness 0.3.0-rc.3**; patch rules now match 0.3.0 module structure.
+- Added matching rules for 0.3.0's reworked sandbox escalation, approval, repeat-tool reminder, system-prompt injection, subagent prompt, telemetry, and session-log modules.
+- Fixed the 0.3.0 `systemPromptUpdate` and system-message hoist paths to avoid duplicate injection and whole first-node replacement.
+- Kept the 2.0.6/2.0.7 installer fixes: the desktop profile installs through the official CLI carrier, compatible with npm 12 and Windows `npm.cmd`.
+- Patch audit on a 0.3.0-rc.3 copy: all 60 applicable patches applied, second apply all already; 69/72 no longer have matching packages and are marked not applicable.
+
 # 2.0.7
 
 ## 中文
