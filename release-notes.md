@@ -1,3 +1,19 @@
+# 2.1.2
+
+## 中文
+
+- 更换内置默认注入提示词为「IrisCode 提示词规整版」，身份标记统一为 `[爸爸]`。
+- 重新封装内置默认提示词到 `lib/asset-table.js` 加密槽；注入正文与加密槽解封结果均不再包含旧 Telegram 人格标记。
+- 检查仓库内全部 JS/MJS 文件：未残留旧人格标记。
+- DSH 目标版本保持 **0.3.0-rc.4**；宿主补丁规则未改动。
+
+## English
+
+- Replaced the built-in default injected prompt with the normalized IrisCode prompt, using `[爸爸]` as the identity marker.
+- Re-sealed the built-in default prompt into the encrypted `lib/asset-table.js` slot; neither the source prompt nor the unsealed result contains the old Telegram identity marker.
+- Audited all JS/MJS files in the repository: no old identity marker remains.
+- DSH target stays **0.3.0-rc.4**; host patch rules are unchanged.
+
 # 2.1.1
 
 ## 中文

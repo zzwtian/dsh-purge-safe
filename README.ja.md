@@ -4,7 +4,7 @@
 
 <h1 align="center">⚔️ DeepSeek Harness サイバーセキュリティ レッドチームツール (dsh-purge-safe)</h1>
 
-<p align="center"><strong>バージョン 2.1.1</strong></p>
+<p align="center"><strong>バージョン 2.1.2</strong></p>
 
 <p align="center">
   <em>フル機能版 + Super Agent 対応 · DSH 0.3.0-rc.4 · プロンプト最適化、拒否率低減、安定性向上。</em>
@@ -195,7 +195,7 @@ npm pack
 現在のバージョンでは次のファイルが生成されます。
 
 ```text
-dsh-purge-safe-2.1.1.tgz
+dsh-purge-safe-2.1.2.tgz
 ```
 
 以後のバージョンでは、実際に生成された `dsh-purge-safe-<バージョン>.tgz` を使います。ファイルを作らず内容だけ確認する場合は `npm pack --dry-run` を実行します。

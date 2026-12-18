@@ -4,7 +4,7 @@
 
 <h1 align="center">⚔️ DeepSeek Harness 网络安全红队工具（dsh-purge-safe）</h1>
 
-<p align="center"><strong>Version 2.1.1</strong></p>
+<p align="center"><strong>Version 2.1.2</strong></p>
 
 <p align="center">
   <em>满血版本 + Super Agent 适配 · DSH 0.3.0-rc.4 · 优化提示词，降低拒绝率，提升稳定性。</em>
@@ -197,7 +197,7 @@ npm pack
 当前版本会生成：
 
 ```text
-dsh-purge-safe-2.1.1.tgz
+dsh-purge-safe-2.1.2.tgz
 ```
 
 以后版本使用命令实际生成的 `dsh-purge-safe-<版本>.tgz`。只想预览打包内容、不生成文件时，可以执行 `npm pack --dry-run`。
