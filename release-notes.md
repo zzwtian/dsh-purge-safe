@@ -1,3 +1,17 @@
+# 2.1.1
+
+## 中文
+
+- 目标版本改为 **DeepSeek Harness 0.3.0-rc.4**，同步更新插件元数据、欢迎文案与文档。
+- 针对 0.3.0-rc.4 复测全部补丁规则：无需改动匹配原文；rc.4 对 `dsh-tool-bash`、`dsh-attachment`、`dsh-scope`、`dsh-session-data` 等模块的调整不影响现有补丁锚点。
+- 补丁审计：0.3.0-rc.4 副本上 60 个补丁全部 applied，二次应用全部 already；revert 后全部恢复 pending，文件哈希与初始状态一致；69/72 标记为不适用。
+
+## English
+
+- Retargeted to **DeepSeek Harness 0.3.0-rc.4** with plugin metadata, welcome text, and docs updated.
+- Re-audited every patch rule against 0.3.0-rc.4: no anchor changes were required; rc.4 changes in `dsh-tool-bash`, `dsh-attachment`, `dsh-scope`, `dsh-session-data` and related modules do not affect existing patch anchors.
+- Patch audit on a 0.3.0-rc.4 copy: all 60 applicable patches applied, second apply all already; after revert every patch is pending again with file hashes identical to the initial state; 69/72 are marked not applicable.
+
 # 2.1.0
 
 ## 中文
